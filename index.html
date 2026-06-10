@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annual Strategic Plan Dashboard | Kristu Jayanti University</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Third-party CSS Icons / Fonts (Lucide CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- SheetJS CDN (Excel Parser & Exporter) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  
+  <!-- html2pdf.js CDN (High-fidelity PDF exporter) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <!-- University Crest Shield Icon styled with CSS -->
+        <div class="brand-emblem">KJU</div>
+        <div class="brand-info">
+          <h1>KRISTU JAYANTI</h1>
+          <p>School of Commerce</p>
+        </div>
+      </div>
+      
+      <div class="sidebar-menu" id="sidebar-menu">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+      
+      <div class="sidebar-footer">
+        © 2026 Kristu Jayanti University<br>Dept. of Commerce Audit
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-title-area">
+          <h2 id="view-title">Strategic Command Centre</h2>
+          <p id="header-subtitle">Annual Strategic Plan Overview & Live Statistics</p>
+        </div>
+        
+        <div class="header-actions">
+          <div class="university-badge">
+            <i class="lucide-award" style="font-size: 0.9rem;"></i>
+            <span>School of Commerce, Accounting & Finance</span>
+          </div>
+          
+          <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+            <i class="lucide-moon"></i>
+          </button>
+          
+          <div style="width: 1px; height: 24px; background-color: var(--border-color);"></div>
+          
+          <div class="user-profile" id="user-profile-dropdown" title="Switch leadership profile">
+            <div class="profile-info">
+              <span class="user-name" id="current-user-name">Dr. Vijaykumar K</span>
+              <span class="user-role" id="current-user-role">Dean, Commerce</span>
+            </div>
+            <div class="user-avatar" id="current-user-avatar">VK</div>
+            <i class="lucide-chevron-down" style="font-size: 0.75rem; margin-left: 2px; color: var(--text-muted);"></i>
+            
+            <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+              <div class="profile-dropdown-item active" data-id="VK">
+                <div class="item-avatar">VK</div>
+                <div class="item-details">
+                  <strong>Dr. Vijaykumar K</strong>
+                  <span>Dean, Commerce</span>
+                </div>
+              </div>
+              <div class="profile-dropdown-item" data-id="MD">
+                <div class="item-avatar">MD</div>
+                <div class="item-details">
+                  <strong>Dr. Madhu Druvakumar</strong>
+                  <span>Head of the Department</span>
+                </div>
+              </div>
+              <div class="profile-dropdown-item" data-id="ND">
+                <div class="item-avatar">ND</div>
+                <div class="item-details">
+                  <strong>Dr. Nagadeepa</strong>
+                  <span>Coordinator - DQIS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Scrollable Body -->
+      <div class="content-body">
+        
+        <!-- Multi-Filter Toolbar Panel (Sticky / Top of Content) -->
+        <div class="filter-panel" id="main-filter-panel" style="display: none;">
+          <div class="filter-group-row">
+            <div class="filter-item">
+              <label for="filter-academic-year">Academic Year</label>
+              <select id="filter-academic-year" class="filter-select">
+                <option value="all">All Years</option>
+                <option value="2024-25">2024-25</option>
+                <option value="2025-26">2025-26</option>
+                <option value="2026-27">2026-27</option>
+              </select>
+            </div>
+            
+            <div class="filter-item">
+              <label for="filter-faculty">Faculty In-Charge</label>
+              <select id="filter-faculty" class="filter-select">
+                <option value="all">All Faculty</option>
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label for="filter-event-type">Event Type</label>
+              <select id="filter-event-type" class="filter-select">
+                <option value="all">All Types</option>
+                <option value="Syllabus Revision">Syllabus Revision</option>
+                <option value="Conference">Conference</option>
+                <option value="Workshop">Workshop</option>
+                <option value="FDP">FDP</option>
+                <option value="Publication">Publication</option>
+                <option value="Extension Camp">Extension Camp</option>
+                <option value="Audit">Audit</option>
+                <option value="Certification">Certification</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label for="filter-semester">Semester</label>
+              <select id="filter-semester" class="filter-select">
+                <option value="all">All Semesters</option>
+                <option value="Semester 1">Semester 1 (Odd)</option>
+                <option value="Semester 2">Semester 2 (Even)</option>
+                <option value="Semester 3">Semester 3 (Odd)</option>
+                <option value="Semester 4">Semester 4 (Even)</option>
+                <option value="Semester 5">Semester 5 (Odd)</option>
+                <option value="Semester 6">Semester 6 (Even)</option>
+                <option value="Odd Semester">Odd Semester</option>
+                <option value="Even Semester">Even Semester</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label for="filter-status">Status</label>
+              <select id="filter-status" class="filter-select">
+                <option value="all">All Statuses</option>
+                <option value="planned">Planned (Grey)</option>
+                <option value="in-progress">In Progress (Yellow)</option>
+                <option value="completed">Completed (Green)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="filter-search-row">
+            <div class="search-input-wrapper">
+              <i class="lucide-search"></i>
+              <input type="text" id="search-input" class="search-input" placeholder="Search target name, goals, or descriptions...">
+            </div>
+            
+            <div class="toolbar-actions">
+              <button class="primary-btn" id="add-target-btn">
+                <i class="lucide-plus"></i> Add New Target
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: OVERVIEW DASHBOARD -->
+        <section id="dashboard-view" class="tab-view active">
+          <!-- KPI Grid (5 dynamic Cards as required) -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-total">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Targets</span>
+                <div class="kpi-icon"><i class="lucide-target"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-total-targets">0</span>
+              </div>
+              <p class="kpi-footer-text">Strategic plan targets mapped</p>
+            </div>
+
+            <div class="kpi-card kpi-completed-act">
+              <div class="kpi-header">
+                <span class="kpi-title">Completed Activities</span>
+                <div class="kpi-icon"><i class="lucide-calendar-check"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-completed-activities">0</span>
+              </div>
+              <p class="kpi-footer-text">Completed Academic Activities</p>
+            </div>
+
+            <div class="kpi-card kpi-fdp">
+              <div class="kpi-header">
+                <span class="kpi-title">FDP Participation</span>
+                <div class="kpi-icon"><i class="lucide-users"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-fdp-participation">0</span>
+                <span class="kpi-badge">Staff</span>
+              </div>
+              <p class="kpi-footer-text">Faculty trained in FDPs</p>
+            </div>
+
+            <div class="kpi-card kpi-publications">
+              <div class="kpi-header">
+                <span class="kpi-title">Publications</span>
+                <div class="kpi-icon"><i class="lucide-book-open"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-publications-count">0</span>
+                <span class="kpi-badge">Papers</span>
+              </div>
+              <p class="kpi-footer-text">Scopus/WoS publications</p>
+            </div>
+
+            <div class="kpi-card kpi-progression">
+              <div class="kpi-header">
+                <span class="kpi-title">Student Progression</span>
+                <div class="kpi-icon"><i class="lucide-graduation-cap"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-student-progression">0</span>
+                <span class="kpi-badge">Students</span>
+              </div>
+              <p class="kpi-footer-text">Placements & Higher Studies</p>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <h3>Module-wise Completion Status</h3>
+                  <p>Average target progress across 7 planning modules</p>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="moduleCompletionChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <h3>Status Distribution</h3>
+                  <p>Breakdown: Planned, In Progress, Completed</p>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="statusDoughnutChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Overview Rows: Recent Milestones & Faculty Feed -->
+          <div class="charts-grid">
+            <div class="chart-card" style="min-height: 250px;">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <h3>Recent Achievements</h3>
+                  <p>Latest goals successfully completed in the strategic plan</p>
+                </div>
+              </div>
+              <div id="recent-milestones-list">
+                <!-- Loaded dynamically by JavaScript -->
+              </div>
+            </div>
+
+            <div class="chart-card" style="min-height: 250px;">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <h3>Strategic Command Shortcuts</h3>
+                  <p>Administrative actions and audit navigations</p>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+                <button class="secondary-btn" onclick="switchTab('tools')" style="justify-content: flex-start; padding: 12px 16px;">
+                  <i class="lucide-upload" style="margin-right: 8px;"></i> Import Strategic Plan (Excel)
+                </button>
+                <button class="secondary-btn" onclick="switchTab('reports')" style="justify-content: flex-start; padding: 12px 16px;">
+                  <i class="lucide-file-bar-chart" style="margin-right: 8px;"></i> View Performance Audits
+                </button>
+                <button class="secondary-btn" onclick="switchTab('calendar')" style="justify-content: flex-start; padding: 12px 16px;">
+                  <i class="lucide-calendar-days" style="margin-right: 8px;"></i> Deadline Milestone Calendar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: MODULE TARGETS VIEW (REUSED FOR MODULES 1 TO 7) -->
+        <section id="module-view" class="tab-view">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h4 id="module-target-count" style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">0 targets active</h4>
+          </div>
+          
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Target & Goal Description</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                  <th>Faculty In-Charge</th>
+                  <th>Academic Info</th>
+                  <th>Deadline</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="module-targets-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: CALENDAR VIEW -->
+        <section id="calendar-view" class="tab-view">
+          <div class="calendar-layout">
+            <div class="calendar-sidebar">
+              <h4>Deadlines This Month</h4>
+              <div class="calendar-event-list" id="calendar-events-sidebar-list">
+                <!-- Event cards populated dynamically -->
+              </div>
+            </div>
+            
+            <div class="calendar-grid-card">
+              <div class="calendar-header">
+                <h3 id="calendar-month-title">June 2026</h3>
+                <div class="calendar-nav">
+                  <button class="action-btn" onclick="navigateCalendar(-1)"><i class="lucide-chevron-left"></i></button>
+                  <button class="action-btn" onclick="navigateCalendar(1)"><i class="lucide-chevron-right"></i></button>
+                </div>
+              </div>
+              
+              <div class="calendar-grid">
+                <!-- Weekdays -->
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+              </div>
+              
+              <div class="calendar-grid" id="calendar-days-grid" style="flex: 1;">
+                <!-- Days loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: STRATEGIC REPORTS / AUDITS VIEW -->
+        <section id="reports-view" class="tab-view">
+          <div class="reports-layout">
+            
+            <div class="report-filter-bar">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 4px;">Strategic Performance Audits</h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted);">Configure metrics reporting criteria filter</p>
+              </div>
+              <div style="display: flex; gap: 12px;">
+                <select id="report-year-filter" class="filter-select" style="min-width: 150px;">
+                  <option value="all">All Academic Years</option>
+                  <option value="2024-25">2024-25</option>
+                  <option value="2025-26">2025-26</option>
+                  <option value="2026-27">2026-27</option>
+                </select>
+                <select id="report-semester-filter" class="filter-select" style="min-width: 150px;">
+                  <option value="all">All Semesters</option>
+                  <option value="Semester 1">Semester 1 (Odd)</option>
+                  <option value="Semester 2">Semester 2 (Even)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="report-section">
+              <h3>Strategic Execution Summary</h3>
+              <div class="report-grid-3">
+                <div class="report-mini-card">
+                  <h4>Targets Tracked</h4>
+                  <p style="font-size: 1.8rem; font-weight: 800;" id="report-total-targets">0</p>
+                </div>
+                <div class="report-mini-card">
+                  <h4>Completed Deliverables</h4>
+                  <p style="font-size: 1.8rem; font-weight: 800; color: var(--status-green);" id="report-completed-targets">0</p>
+                </div>
+                <div class="report-mini-card">
+                  <h4>Overall Completion Rate</h4>
+                  <p style="font-size: 1.8rem; font-weight: 800; color: var(--primary-color);" id="report-completion-rate">0%</p>
+                </div>
+              </div>
+
+              <h4 style="margin-bottom: 12px; font-weight: 700;">Module-wise Progress Matrix</h4>
+              <div class="data-table-container">
+                <table class="semester-comparison-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align: left;">Strategic Module</th>
+                      <th class="text-right">Total Goals</th>
+                      <th class="text-right">Completed</th>
+                      <th class="text-right">In Progress</th>
+                      <th class="text-right">Planned</th>
+                      <th class="text-right">Avg Module Completion</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-comparison-body">
+                    <!-- Dynamic comparison rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="report-section">
+              <h3>Faculty Responsibilities & Workload Distribution</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px;">Auditing strategic objectives and tasks allocated per faculty lead</p>
+              <div class="data-table-container">
+                <table class="semester-comparison-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align: left;">Faculty Member Name</th>
+                      <th class="text-right">Targets Assigned</th>
+                      <th class="text-right">Completed</th>
+                      <th class="text-right">FDP Trained</th>
+                      <th class="text-right">Publications</th>
+                      <th class="text-right">Avg Task Progress</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-faculty-body">
+                    <!-- Dynamic faculty workload metrics -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+        <!-- TAB 5: TOOLS & UPLOAD PORTAL -->
+        <section id="tools-view" class="tab-view">
+          <div class="report-section" style="margin-bottom: 24px;">
+            <h3>Import Roster from Excel Spreadsheets</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px;">
+              Bulk-load strategic targets and milestones from Excel or CSV templates. 
+              Required headers: 
+              <code>Target Name</code>, <code>Module ID (1 to 7)</code>, <code>Goal</code>, <code>In-charge</code>, <code>Progress (%)</code>, <code>Target Date</code>, <code>Academic Year</code>, <code>Semester</code>, <code>Event Type</code>, <code>KPI Value</code>, <code>Description</code>.
+            </p>
+            
+            <input type="file" id="excel-file-input" style="display: none;" accept=".xlsx, .xls, .csv">
+            <div class="upload-zone" id="upload-dropzone">
+              <i class="lucide-upload-cloud upload-icon"></i>
+              <h4>Drag & drop strategic plan file here</h4>
+              <p>Supports .xlsx, .xls, .csv spreadsheet formats</p>
+              <button class="primary-btn" style="margin: 0 auto;">Choose Spreadsheet</button>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 16px; margin-top: 10px; flex-wrap: wrap;">
+              <button class="secondary-btn" id="btn-download-template">
+                <i class="lucide-file-spreadsheet"></i> Download Import Template (.xlsx)
+              </button>
+              <button class="secondary-btn" id="btn-reset-data" style="color: var(--status-danger); border-color: rgba(239, 68, 68, 0.25);">
+                <i class="lucide-refresh-cw"></i> Reset to University Defaults
+              </button>
+            </div>
+            
+            <p style="font-size: 0.82rem; color: var(--text-muted); text-align: center; margin-top: 16px;" id="upload-file-info">
+              System holds 0 strategic targets in local browser storage.
+            </p>
+          </div>
+
+          <div class="report-section">
+            <h3>Export Strategic Plan Outputs</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px;">Download complete annual strategic plans and KPI reports for administration review or NAAC validations.</p>
+            <div style="display: flex; gap: 16px;">
+              <button class="primary-btn" id="btn-export-excel">
+                <i class="lucide-download"></i> Export to Excel Sheet (.xlsx)
+              </button>
+              <button class="secondary-btn" id="btn-export-pdf">
+                <i class="lucide-printer"></i> Export PDF Strategic Audit (.pdf)
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TARGET FORM MODAL OVERLAY (Used for Add AND Edit) -->
+  <div class="modal-overlay" id="target-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Strategic Planning Target</h3>
+        <button class="close-modal-btn" onclick="closeTargetModal()">&times;</button>
+      </div>
+      <form id="target-form">
+        <!-- Hidden input to store editing ID -->
+        <input type="hidden" id="form-target-id">
+        
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="form-target-name">Strategic Target Name *</label>
+            <input type="text" id="form-target-name" class="form-input" placeholder="e.g. Conduct Workshop on FinTech and Blockchain" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-target-module">Planning Module *</label>
+              <select id="form-target-module" class="form-select" required>
+                <option value="1">1. Academic Targets</option>
+                <option value="2">2. Academic Activities</option>
+                <option value="3">3. Employability Enhancement</option>
+                <option value="4">4. Research and Consultancy</option>
+                <option value="5">5. Faculty Development Programmes</option>
+                <option value="6">6. Extension Activities</option>
+                <option value="7">7. Quality Enhancement</option>
+                <option value="8">8. International Ranking</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="form-target-goal">Metric Goal *</label>
+              <input type="text" id="form-target-goal" class="form-input" placeholder="e.g. 5 publications, 2 seminars, 100%" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-target-faculty">Faculty In-Charge *</label>
+              <input type="text" id="form-target-faculty" class="form-input" placeholder="e.g. Dr. P. Mehta" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-target-date">Target Date (Deadline) *</label>
+              <input type="date" id="form-target-date" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-target-ac-year">Academic Year *</label>
+              <select id="form-target-ac-year" class="form-select" required>
+                <option value="2025-26">2025-26</option>
+                <option value="2026-27">2026-27</option>
+                <option value="2024-25">2024-25</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-target-semester">Semester *</label>
+              <select id="form-target-semester" class="form-select" required>
+                <option value="Semester 1">Semester 1 (Odd)</option>
+                <option value="Semester 2">Semester 2 (Even)</option>
+                <option value="Semester 3">Semester 3 (Odd)</option>
+                <option value="Semester 4">Semester 4 (Even)</option>
+                <option value="Semester 5">Semester 5 (Odd)</option>
+                <option value="Semester 6">Semester 6 (Even)</option>
+                <option value="Odd Semester">Odd Semester</option>
+                <option value="Even Semester">Even Semester</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-target-event-type">Event Type *</label>
+              <select id="form-target-event-type" class="form-select" required>
+                <option value="Syllabus Revision">Syllabus Revision</option>
+                <option value="Conference">Conference</option>
+                <option value="Workshop">Workshop</option>
+                <option value="FDP">FDP</option>
+                <option value="Publication">Publication</option>
+                <option value="Extension Camp">Extension Camp</option>
+                <option value="Audit">Audit</option>
+                <option value="Certification">Certification</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Contextual KPI value to calculate live summary numbers -->
+            <div class="form-group" id="kpi-count-field-wrapper">
+              <label id="kpi-count-label" for="form-target-kpi-val">KPI Counter Value (Numerical)</label>
+              <input type="number" id="form-target-kpi-val" class="form-input" min="0" value="0">
+              <span class="field-hint" id="kpi-count-hint">Enter numerical count of participants, papers, or students.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-target-progress">Progress Percentage (%)</label>
+              <input type="number" id="form-target-progress" class="form-input" min="0" max="100" value="0" oninput="syncStatusFromProgress()">
+            </div>
+
+            <div class="form-group">
+              <label for="form-target-status">Status *</label>
+              <select id="form-target-status" class="form-select" required onchange="syncProgressFromStatus()">
+                <option value="planned">Planned (0%)</option>
+                <option value="in-progress">In Progress (1-99%)</option>
+                <option value="completed">Completed (100%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="form-target-description">Action Description / Remarks</label>
+            <textarea id="form-target-description" class="form-textarea" rows="3" placeholder="Provide strategic details, event milestones or notes..."></textarea>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" onclick="closeTargetModal()">Cancel</button>
+          <button type="submit" class="primary-btn" id="btn-save-target">Save Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header" style="background-color: var(--status-red);">
+        <h3>Confirm Delete</h3>
+        <button class="close-modal-btn" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 30px 24px;">
+        <i class="lucide-alert-triangle" style="font-size: 3rem; color: var(--status-red); display: block; margin: 0 auto 16px;"></i>
+        <p style="font-weight: 600; margin-bottom: 8px; font-size: 1.05rem;">Are you absolutely sure?</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">This will permanently remove strategic target <strong id="delete-target-id" style="color: var(--primary-color);"></strong>. This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="primary-btn" style="background-color: var(--status-red);" id="btn-confirm-delete-action">Delete Target</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BADGE -->
+  <div class="toast" id="toast-notification">
+    <i class="lucide-check-circle-2"></i>
+    <span>Change applied successfully!</span>
+  </div>
+
+  <!-- App Main Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
